@@ -1,0 +1,27 @@
+# Maven build output
+target/
+
+# IDE and editor metadata
+.idea/
+.vscode/
+*.iml
+.classpath
+.project
+.settings/
+
+# Local environment and credentials
+.env
+.env.*
+!.env.example
+*.local
+
+# OS metadata
+.DS_Store
+Thumbs.db
+
+# Local archives and temporary files
+*.zip
+*.tar
+*.tar.gz
+*.tmp
+*.log

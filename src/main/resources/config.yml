@@ -1,0 +1,41 @@
+# ============ ModeGuard 配置 ============
+# 权限模型：
+#   modeguard.admin                     - 聚合权限，包含下面全部节点，默认授予 OP
+#   modeguard.mode.survival   - 生存
+#   modeguard.mode.spectator  - 旁观
+#   modeguard.mode.adventure  - 冒险
+#   modeguard.mode.creative   - 创造
+#   modeguard.others          - 允许 /gamemode <模式> <目标> 代切他人
+# 单个模式节点默认不授予任何人（default: false），由 LuckPerms 统一分发：
+#   /lp user 名字 permission set modeguard.mode.creative true
+# 需要精确限制某个 OP 时，可用 LuckPerms 对单个节点显式设 false 覆盖 admin：
+#   /lp user 名字 permission set modeguard.mode.creative false
+# 撤权即时生效；正在使用被撤权限模式的玩家由事件守卫或巡检强制拉回。
+
+# 兜底守卫：目标玩家进入以下模式时必须持有对应权限（modeguard.mode.<小写模式名>），
+# 否则事件被取消 / 巡检强制拉回。
+# 默认保护创造、旁观与冒险模式，避免玩家通过非命令途径、/execute 或其他插件绕过；
+# 生存模式作为基础拉回模式（revert-to），无需加入守卫。
+guarded-modes:
+  - CREATIVE
+  - SPECTATOR
+  - ADVENTURE
+
+# 是否放行"服务器套用世界默认模式"对非守卫模式的系统行为（玩家加入/重生/force-gamemode 等）。
+# 即使开启，进入 guarded-modes 的默认模式仍会即时检查目标权限，不能依赖巡检兜底。
+ignore-default-gamemode-cause: true
+
+# 巡检间隔（秒）：周期性把"处于守卫模式但缺少权限"的玩家强制拉回，范围 0-86400。设为 0 可关闭。
+sweep-interval-seconds: 30
+
+# 巡检强制拉回的目标模式；不能同时出现在 guarded-modes 中。
+revert-to: SURVIVAL
+
+messages:
+  # %mode% 会被替换为模式名（如 creative）
+  denied-mode: "&c你没有权限使用 %mode% 模式（需要权限 modeguard.mode.%mode%）"
+  denied-others: "&c你没有权限切换其他玩家的模式（需要权限 modeguard.others）"
+  # 命令壳未就绪时，COMMAND 事件不含可信发起者信息，只能无条件安全拒绝
+  command-layer-unavailable: "&cModeGuard 命令保护层尚未就绪，本次模式切换已安全拒绝"
+  # %mode% 守卫模式，%revert% 拉回模式
+  sweep-reverted: "&c你缺少 modeguard.mode.%mode% 权限，已被强制切回 %revert% 模式"

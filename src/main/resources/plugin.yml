@@ -1,0 +1,33 @@
+name: ModeGuard
+version: ${project.version}
+main: com.modeguard.ModeGuardPlugin
+api-version: '1.13'
+folia-supported: true
+description: 给原版 /gamemode 命令套壳，每个模式一个独立权限（modeguard.mode.*），配合 LuckPerms 统一分发；含事件兜底与巡检。
+author: ModeGuard
+
+permissions:
+  modeguard.admin:
+    description: 拥有 ModeGuard 全部权限（默认授予 OP；可用 LuckPerms 精确调整/撤销单个节点）
+    default: op
+    children:
+      modeguard.mode.survival: true
+      modeguard.mode.spectator: true
+      modeguard.mode.adventure: true
+      modeguard.mode.creative: true
+      modeguard.others: true
+  modeguard.mode.survival:
+    description: 允许使用生存模式
+    default: false
+  modeguard.mode.spectator:
+    description: 允许使用旁观模式
+    default: false
+  modeguard.mode.adventure:
+    description: 允许使用冒险模式
+    default: false
+  modeguard.mode.creative:
+    description: 允许使用创造模式
+    default: false
+  modeguard.others:
+    description: 允许通过 /gamemode <模式> <目标> 切换其他玩家的模式
+    default: false

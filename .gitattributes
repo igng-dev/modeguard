@@ -1,0 +1,13 @@
+# Keep text files normalized and reviewable across platforms
+* text=auto eol=lf
+
+# Treat documentation/configuration as text
+*.md text diff
+*.yml text diff
+*.yaml text diff
+*.xml text diff
+*.java text diff
+*.sh text eol=lf
+
+# Do not attempt GitHub language detection for generated build output
+*.jar binary
